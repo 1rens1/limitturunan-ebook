@@ -1,6 +1,6 @@
 # Limit dan Turunan Kelas XII
 
-E-book Bahasa Indonesia (12 halaman) tentang limit dan turunan, disusun dengan XeLaTeX. Hasil build ada di `ebook-limit-turunan.pdf`.
+E-book limit dan turunan, disusun dengan XeLaTeX. Hasil build ada di `ebook-limit-turunan.pdf`.
 
 ## Build
 
