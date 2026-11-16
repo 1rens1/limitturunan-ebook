@@ -22,4 +22,4 @@ xelatex main.tex
 | `fonts/` | Crimson Pro (SIL OFL) |
 | `images/` | Sampul dan foto sampul bab |
 
-Foto sampul bab: German-skydiver (iStock) dan Spenser Sembrat (Unsplash). Pastikan lisensi iStock tersedia sebelum dipublikasikan.
+Foto sampul bab: German-skydiver (iStock) dan Spenser Sembrat (Unsplash).
