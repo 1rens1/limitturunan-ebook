@@ -1,0 +1,168 @@
+\babcover{Limit}{ch:limit}{%
+  \draw[mute,thin,-{Stealth[length=2.2mm]}](28,96)--(196,96);
+  \draw[mute,thin,-{Stealth[length=2.2mm]}](28,96)--(28,228);
+  \draw[forest,line width=2.2pt,line cap=round](36,108)to[out=38,in=215](121,182);
+  \draw[forest,line width=2.2pt,line cap=round](141,198)to[out=30,in=205](190,232);
+  \draw[mute,dashed,thin](131,96)--(131,190)--(28,190);
+  \draw[forest,line width=1.6pt,fill=tint](131,190)circle(4.2);
+  \node[font=\itshape\large,color=mute,anchor=north]at(131,92){$a$};
+  \node[font=\itshape\large,color=mute,anchor=east]at(24,190){$L$};
+  \draw[rose,line width=1.6pt,-{Stealth[length=3mm]}](62,102)--(115,102);
+  \draw[rose,line width=1.6pt,-{Stealth[length=3mm]}](192,102)--(147,102);
+}{\covreal{images/terjun.jpg}{Kecepatan terminal penerjun}{Setelah melompat, penerjun dipercepat oleh gravitasi, tetapi hambatan udara ikut membesar seiring bertambahnya kecepatan. Ketika kedua gaya seimbang, kecepatan berhenti naik dan mendekati nilai tetap, yaitu kecepatan terminal, sekitar 200 km/jam pada posisi telentang. Nilai ini adalah limit kecepatan penerjun untuk waktu yang menuju tak hingga.}{German-skydiver, iStock}}
+
+% ======================= 1.1 =======================
+\sek{Limit Fungsi Aljabar}{sec:limalj}
+
+\sub{Pengertian Limit}
+\begin{minipage}[t]{.5\linewidth}\vspace{0pt}
+Limit $f(x)$ untuk $x$ mendekati $a$ adalah nilai yang didekati $f(x)$ ketika $x$ semakin dekat ke $a$, dengan $x\neq a$.
+\begin{rumus}
+$\displaystyle\lmt{x\to a}f(x)=L$
+\end{rumus}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l@{\hspace{3mm}}cccc@{\hspace{2mm}}cccc@{}}
+\color{mute}$x$&1,9&1,99&1,999&$\to2\leftarrow$&2,001&2,01&2,1\\
+\color{mute}$f(x)$&3,9&3,99&3,999&\textbf{4}&4,001&4,01&4,1
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{.46\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[ebk,width=\linewidth,height=3.6cm,xmin=-1,xmax=4.6,ymin=-0.3,ymax=6.9,xtick={2},ytick={4}]
+\addplot[fcurve,domain=-1:4.6,samples=2]{x+2};
+\addplot[hole] coordinates{(2,4)};
+\draw[guide](axis cs:2,0)--(axis cs:2,4)--(axis cs:0,4);
+\node[font=\small,color=forest,anchor=west] at (axis cs:2.5,2.4){$f(x)=\frac{x^2-4}{x-2}$};
+\end{axis}
+\end{tikzpicture}
+\fcap{$\lmt{x\to2}f(x)=4$, walau $f(2)$ tidak terdefinisi}
+\end{minipage}
+
+\sub{Limit Kiri dan Limit Kanan}
+$x\to a^-$ berarti $x$ mendekati $a$ dari kiri ($x<a$), dan $x\to a^+$ dari kanan ($x>a$). Limit ada jika limit kiri dan limit kanan bernilai sama, dan tidak ada jika keduanya berbeda.
+\begin{rumus}
+$\displaystyle\lmt{x\to a}f(x)=L\iff\lmt{x\to a^-}f(x)=\lmt{x\to a^+}f(x)=L$
+\end{rumus}
+
+\sub{Teorema Limit}
+Misalkan $c$ dan $k$ konstanta, serta $n$ bilangan bulat. Untuk nomor 3 sampai 7, limit yang bersangkutan harus ada.
+\begin{enumerate}[itemsep=5pt]
+\item $\displaystyle\lmt{x\to c}k=k$
+\item $\displaystyle\lmt{x\to c}x=c$
+\item $\displaystyle\lmt{x\to c}\big[f(x)\pm g(x)\big]=\lmt{x\to c}f(x)\pm\lmt{x\to c}g(x)$
+\item $\displaystyle\lmt{x\to c}k\,g(x)=k\lmt{x\to c}g(x)$
+\item $\displaystyle\lmt{x\to c}\big[f(x)\cdot g(x)\big]=\lmt{x\to c}f(x)\cdot\lmt{x\to c}g(x)$
+\item $\displaystyle\lmt{x\to c}\frac{f(x)}{g(x)}=\frac{\lmt{x\to c}f(x)}{\lmt{x\to c}g(x)}$, dengan $\displaystyle\lmt{x\to c}g(x)\neq0$
+\item $\displaystyle\lmt{x\to c}\big[f(x)\big]^{1/n}=\Big[\lmt{x\to c}f(x)\Big]^{1/n}$, dengan $\lim f(x)>0$ untuk $n$ genap dan $\lim f(x)\neq0$ untuk $n<0$
+\end{enumerate}
+
+\sub{Menentukan Limit}
+Substitusikan $x=a$ lebih dahulu. Jika hasilnya bentuk tak tentu $\frac00$, gunakan salah satu cara berikut.
+\begin{enumerate}
+\item \textbf{Substitusi langsung}: jika $f(a)$ terdefinisi, maka $\lmt{x\to a}f(x)=f(a)$.
+\item \textbf{Pemfaktoran}: faktorkan pembilang dan penyebut, coret faktor $(x-a)$, lalu substitusi.
+\item \textbf{Sekawan}: untuk bentuk akar, kalikan dengan sekawannya, lalu sederhanakan dan substitusi.
+\end{enumerate}
+
+\sub{Limit di Tak Hingga}
+\begin{minipage}[t]{.5\linewidth}\vspace{0pt}
+Untuk $x\to\infty$ berlaku:
+\begin{rumus}\small
+$\displaystyle\lmt{x\to\infty}\frac1x=0\qquad\lmt{x\to\infty}\frac1{x^n}=0,\ n>0$\\[8pt]
+$\displaystyle\lmt{x\to\infty}\frac{a_nx^n+\cdots+a_0}{b_mx^m+\cdots+b_0}=\begin{cases}\pm\infty&,\ n>m\\[2pt]\dfrac{a_n}{b_m}&,\ n=m\\[4pt]0&,\ n<m\end{cases}$
+\end{rumus}
+Bentuk $\frac\infty\infty$: bagi pembilang dan penyebut dengan variabel berpangkat tertinggi. Bentuk $\sqrt{f(x)}-\sqrt{g(x)}$: kalikan dengan sekawan.
+\end{minipage}\hfill
+\begin{minipage}[t]{.46\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[ebk,width=\linewidth,height=3.6cm,xmin=-1,xmax=20,ymin=-0.3,ymax=3,xtick={10,20},ytick={2},samples=200]
+\addplot[fcurve,domain=0:20]{(4*x^2-3*x+1)/(2*x^2+5)};
+\draw[guide](axis cs:-1,2)--(axis cs:20,2);
+\node[font=\small,color=forest,anchor=south east] at (axis cs:19.5,0.1){$f(x)=\frac{4x^2-3x+1}{2x^2+5}$};
+\end{axis}
+\end{tikzpicture}
+\fcap{$f(x)$ mendekati $2$ saat $x\to\infty$}
+\end{minipage}
+
+\sub{Contoh Soal}
+Tentukan nilai limit berikut.
+\begin{multicols}{2}\RaggedRight
+\begin{enumerate}[itemsep=7pt]
+\item $\displaystyle\lmt{x\to3}\frac{x^2-9}{x-3}$
+\item $\displaystyle\lmt{x\to2}\frac{x-2}{\sqrt{x+7}-3}$
+\item $\displaystyle\lmt{x\to\infty}\frac{4x^2-3x+1}{2x^2+5}$
+\item $\displaystyle\lmt{x\to\infty}\Big(\sqrt{x^2+6x}-x\Big)$
+\item $f(x)=\begin{cases}2x&,x<1\\x+2&,x\ge1\end{cases}$, tentukan $\displaystyle\lmt{x\to1}f(x)$.
+\end{enumerate}
+\end{multicols}
+
+\sub{Pembahasan}
+\begin{multicols}{2}
+\begin{enumerate}[itemsep=9pt]
+\pit{\steps{&\lmt{x\to3}\frac{x^2-9}{x-3}\\&=\lmt{x\to3}\frac{(x-3)(x+3)}{x-3}\\&=\lmt{x\to3}(x+3)\\&=6}}
+\pit{\steps{&\lmt{x\to2}\frac{x-2}{\sqrt{x+7}-3}\\&=\lmt{x\to2}\frac{(x-2)(\sqrt{x+7}+3)}{(x+7)-9}\\&=\lmt{x\to2}\big(\sqrt{x+7}+3\big)\\&=3+3=6}}
+\pit{\steps{&\lmt{x\to\infty}\frac{4x^2-3x+1}{2x^2+5}\\&=\lmt{x\to\infty}\frac{4-\frac3x+\frac1{x^2}}{2+\frac5{x^2}}\\&=\frac{4-0+0}{2+0}\\&=2}}
+\pit{\steps{&\lmt{x\to\infty}\Big(\sqrt{x^2+6x}-x\Big)\\&=\lmt{x\to\infty}\frac{(x^2+6x)-x^2}{\sqrt{x^2+6x}+x}\\&=\lmt{x\to\infty}\frac{6}{\sqrt{1+\frac6x}+1}\\&=\frac{6}{1+1}=3}}
+\pit{\steps{&\lmt{x\to1^-}f(x)=2(1)=2\\&\lmt{x\to1^+}f(x)=1+2=3\\&2\neq3\\&\text{limit tidak ada}}}
+\end{enumerate}
+\end{multicols}
+
+% ======================= 1.2 =======================
+\sek{Limit Fungsi Trigonometri}{sec:limtrig}
+
+\sub{Nilai Limit Trigonometri}
+Untuk $x\to0$, semua limit berikut bernilai $1$.
+\begin{rumus}\small
+\begin{tabular}{@{}c@{\hspace{7mm}}c@{\hspace{7mm}}c@{\hspace{7mm}}c@{}}
+$\displaystyle\lmt{x\to0}\frac{\sin x}{x}=1$&$\displaystyle\lmt{x\to0}\frac{\tan x}{x}=1$&$\displaystyle\lmt{x\to0}\frac{\sin x}{\tan x}=1$&$\displaystyle\lmt{x\to0}\cos x=1$\\[9pt]
+$\displaystyle\lmt{x\to0}\frac{x}{\sin x}=1$&$\displaystyle\lmt{x\to0}\frac{x}{\tan x}=1$&$\displaystyle\lmt{x\to0}\frac{\tan x}{\sin x}=1$&
+\end{tabular}
+\end{rumus}
+
+\sub{Bentuk Umum untuk $a,b\neq0$}
+\begin{enumerate}[itemsep=6pt]
+\item $\displaystyle\lmt{x\to0}\frac{\sin ax}{bx}=\lmt{x\to0}\frac{\tan ax}{bx}=\lmt{x\to0}\frac{\sin ax}{\tan bx}=\lmt{x\to0}\frac{\tan ax}{\sin bx}=\frac ab$
+\item $\displaystyle\lmt{x\to0}\frac{1-\cos ax}{x^2}=\frac{a^2}{2}$
+\item Untuk $x\to c$ dengan $c\neq0$, misalkan $t=x-c$ sehingga $t\to0$.
+\end{enumerate}
+
+\sub{Rumus Trigonometri}
+Berikut rumus identitas, sudut rangkap, serta jumlah dan selisih dua sudut.
+\begin{tcbraster}[raster columns=2,raster equal height,raster column skip=4mm]
+\begin{rumus}\small
+$\sin^2x+\cos^2x=1$\\[2pt]
+$\sin^2x=1-\cos^2x,\quad\cos^2x=1-\sin^2x$\\[2pt]
+$\tan x=\dfrac{\sin x}{\cos x},\quad\cot x=\dfrac{\cos x}{\sin x}$\\[3pt]
+$\sec x=\dfrac1{\cos x},\quad\csc x=\dfrac1{\sin x}$\\[3pt]
+$\sec^2x=\tan^2x+1,\quad\csc^2x=\cot^2x+1$
+\end{rumus}
+\begin{rumus}\small
+$\sin2\alpha=2\sin\alpha\cos\alpha$\\[2pt]
+$\cos2\alpha=\cos^2\alpha-\sin^2\alpha=2\cos^2\alpha-1=1-2\sin^2\alpha$\\[2pt]
+$\tan2\alpha=\dfrac{2\tan\alpha}{1-\tan^2\alpha}$\\[8pt]
+
+$\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\cos\alpha\sin\beta$\\[2pt]
+$\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta$
+\end{rumus}
+\end{tcbraster}
+
+\sub{Contoh Soal}
+Tentukan nilai limit berikut.
+\begin{multicols}{2}\RaggedRight
+\begin{enumerate}[itemsep=7pt]
+\item $\displaystyle\lmt{x\to0}\frac{\sin5x}{3x}$
+\item $\displaystyle\lmt{x\to0}\frac{\tan4x}{\sin2x}$
+\item $\displaystyle\lmt{x\to0}\frac{1-\cos2x}{x\sin3x}$
+\item $\displaystyle\lmt{x\to2}\frac{\sin(x-2)}{x^2-4}$
+\end{enumerate}
+\end{multicols}
+
+\sub{Pembahasan}
+\begin{multicols}{2}
+\begin{enumerate}[itemsep=9pt]
+\pit{\steps{&\lmt{x\to0}\frac{\sin5x}{3x}\\&=\frac53\cdot\lmt{x\to0}\frac{\sin5x}{5x}\\&=\frac53\cdot1=\frac53}}
+\pit{\steps{&\lmt{x\to0}\frac{\tan4x}{\sin2x}\\&=\lmt{x\to0}\frac{\tan4x}{4x}\cdot\frac{2x}{\sin2x}\cdot\frac{4x}{2x}\\&=1\cdot1\cdot2\\&=2}}
+\pit{\steps{&\lmt{x\to0}\frac{1-\cos2x}{x\sin3x}\\&=\lmt{x\to0}\frac{2\sin^2x}{x\sin3x}\\&=2\cdot\lmt{x\to0}\frac{\sin x}{x}\cdot\lmt{x\to0}\frac{\sin x}{\sin3x}\\&=2\cdot1\cdot\frac13=\frac23}}
+\pit{\steps{&\lmt{x\to2}\frac{\sin(x-2)}{x^2-4}\\&=\lmt{x\to2}\frac{\sin(x-2)}{(x-2)(x+2)}\\&=\lmt{x\to2}\frac{\sin(x-2)}{x-2}\cdot\frac1{x+2}\\&=1\cdot\frac14=\frac14}}
+\end{enumerate}
+\end{multicols}

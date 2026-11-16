@@ -1,0 +1,154 @@
+\documentclass[a4paper,10pt]{extarticle}
+
+\usepackage[left=19mm,right=19mm,top=16mm,bottom=18mm,footskip=8mm]{geometry}
+\usepackage{amsmath,mathtools}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz,pgfplots}
+\usepackage[most]{tcolorbox}
+\usepackage{multicol,array,needspace,ragged2e,eso-pic,fancyhdr,microtype,enumitem,colortbl}
+\usepackage[hidelinks,pdfborder={0 0 0},plainpages=false,pdfusetitle,
+  pdftitle={Limit dan Turunan Kelas XII},
+  pdfauthor={Petrus Aria Prakoso Widarto, Rein Satyawarman, Samantha Winarno, Violaine Sandricka},
+  pdflang={id}]{hyperref}
+\usetikzlibrary{arrows.meta,calc}
+\pgfplotsset{compat=1.18}
+
+% ---------- Huruf ----------
+\setmainfont{CrimsonPro}[Path=fonts/,Extension=.ttf,
+  UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\newfontfamily\semib{CrimsonPro}[Path=fonts/,Extension=.ttf,
+  UprightFont=*-SemiBold,ItalicFont=*-SemiBoldItalic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\setmathfont{latinmodern-math.otf}[Scale=0.97]
+\newcommand{\tn}{\addfontfeature{Numbers=Monospaced}}
+
+% ---------- Sistem desain ----------
+% Warna : ink = teks, mute = keterangan, rose = penomoran dan turunan, forest = fungsi, tint = latar
+% Skala : judul bab 100, bagian 27, subbagian 13, isi 11, keterangan 9,5
+\definecolor{ink}{HTML}{161616}
+\definecolor{mute}{HTML}{6B6462}
+\definecolor{rose}{HTML}{B03A4E}
+\definecolor{forest}{HTML}{2F6B50}
+\definecolor{tint}{HTML}{FDE9E9}
+\definecolor{wash}{HTML}{FFF7F6}
+\AtBeginDocument{\color{ink}}
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{10.5}{12.8}\abovedisplayskip 3\p@\belowdisplayskip 3\p@\abovedisplayshortskip 1\p@\belowdisplayshortskip 2\p@}
+\renewcommand\small{\@setfontsize\small{9.5}{11.6}\abovedisplayskip 3\p@\belowdisplayskip 3\p@\abovedisplayshortskip 1\p@\belowdisplayshortskip 2\p@}
+\makeatother
+\normalsize
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\columnsep}{10mm}\setlength{\jot}{2pt}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{2pt}
+\setlist{nosep}
+\setlist[enumerate,1]{label={\color{rose}\semib\tn\arabic*.},leftmargin=2em,labelsep=.5em,itemsep=7pt,topsep=3pt}
+\raggedbottom
+\sloppy
+\renewcommand{\epsilon}{\varepsilon}
+
+% ---------- Nomor halaman dan kaki halaman ----------
+\newcommand{\pgfmt}{\Roman{page}}
+\renewcommand{\thepage}{\pgfmt}
+\fancypagestyle{content}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}
+  \fancyfoot[L]{\color{mute}\small\leftmark}\fancyfoot[R]{\color{mute}\small\tn\thepage}}
+\fancypagestyle{plainnum}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\color{mute}\small\tn\thepage}}
+\pagestyle{content}
+\urlstyle{same}
+
+% ---------- Penomoran ----------
+\newcounter{bab}\newcounter{sek}[bab]\newcounter{sub}[sek]
+\renewcommand{\thebab}{\Roman{bab}}
+\renewcommand{\thesek}{\Alph{sek}}
+\renewcommand{\thesub}{\arabic{sub}}
+\newcommand{\babname}{}
+\newcommand{\anchor}[1]{\hypertarget{#1}{}\label{#1}}
+
+% sampul bab: #1 judul, #2 kunci, #3 gambar (mm dari kiri bawah), #4 daftar bagian
+\newcommand{\babcover}[4]{\clearpage\stepcounter{bab}\renewcommand{\babname}{#1}%
+  \thispagestyle{plainnum}\markboth{Bab \thebab\ \ #1}{}%
+  \AddToShipoutPictureBG*{\AtPageLowerLeft{\color{tint}\rule{\paperwidth}{\paperheight}}%
+    \AtPageLowerLeft{\begin{tikzpicture}[x=1mm,y=1mm]\path[use as bounding box](0,0)rectangle(210,297);#3\end{tikzpicture}}}%
+  \pdfbookmark[0]{Bab \thebab\ #1}{bm#2}%
+  {\color{rose}\fontsize{15}{18}\selectfont\semib\anchor{#2}Bab \thebab\par}\vspace{5mm}%
+  {\fontsize{100}{96}\selectfont\semib #1\par}\vfill #4\clearpage}
+\newcommand{\covreal}[4]{\noindent\begin{minipage}[t]{78mm}\vspace{0pt}\includegraphics[width=78mm]{#1}\par\vspace{2pt}{\color{mute}\footnotesize Foto: #4}\end{minipage}\hfill
+  \begin{minipage}[t]{\dimexpr\linewidth-78mm-9mm\relax}\vspace{0pt}{\semib\fontsize{15}{18}\selectfont #2}\par\vspace{5pt}{\small #3}\end{minipage}}
+
+% bagian bernomor (1.1), bagian tanpa nomor, subbagian (1.1.1)
+\newcommand{\sek}[2]{\par\vspace{14pt}\needspace{9\baselineskip}\stepcounter{sek}%
+  \markboth{Bab \thebab\ \ \babname}{}%
+  \noindent{\fontsize{27}{30}\selectfont\semib\makebox[13mm][l]{\color{rose}\thesek.}\anchor{#2}#1\par}\pdfbookmark[1]{\thesek.\ #1}{bm#2}\vspace{6pt}}
+\newcommand{\sekx}[2]{\par\vspace{14pt}\needspace{14\baselineskip}\markboth{}{}%
+  \noindent{\fontsize{27}{30}\selectfont\semib\anchor{#2}#1\par}\pdfbookmark[0]{#1}{bm#2}\vspace{6pt}}
+\newcommand{\sub}[1]{\par\vspace{8pt}\needspace{6\baselineskip}\stepcounter{sub}%
+  \noindent{\fontsize{13}{15}\selectfont\semib\color{rose}\tn\thesub.\hspace{8pt}\color{ink}#1\par}\nopagebreak\vspace{3pt}}
+\newcommand{\subx}[2]{\par\vspace{9pt}\needspace{6\baselineskip}%
+  \noindent{\fontsize{13}{15}\selectfont\semib\color{rose}#1\hspace{8pt}\color{ink}#2\par}\nopagebreak\vspace{3pt}}
+
+% ---------- Komponen ----------
+\newtcolorbox{rumus}{enhanced,breakable=false,before upper={\centering},colback=tint,colframe=tint,boxrule=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,sharp corners,before skip=4pt,after skip=4pt}
+\newcommand{\lmt}[1]{\lim\limits_{#1}}
+\newcommand{\dx}{\mathrm{d}}
+\newcommand{\steps}[1]{\noindent$\displaystyle\begin{aligned}[t]#1\end{aligned}$\par}
+\newcommand{\pit}[1]{\item\parbox[t]{\linewidth}{#1}}
+\newcommand{\fcap}[1]{\par\vspace{2pt}{\centering\small\color{mute}#1\par}}
+\newcommand{\lb}[1]{{\color{rose}\semib\tn #1}}
+
+% ---------- Gaya grafik ----------
+\pgfplotsset{ebk/.style={axis lines=middle,axis line style={mute,-{Stealth[length=4pt]}},
+  tick label style={font=\scriptsize,color=mute},xlabel=$x$,ylabel=$y$,
+  every axis x label/.style={at={(ticklabel* cs:1.02)},anchor=west,font=\small,color=mute},
+  every axis y label/.style={at={(ticklabel* cs:1.02)},anchor=south,font=\small,color=mute},
+  tick style={mute},clip=false,samples=120,enlargelimits=false},
+  fcurve/.style={forest,very thick},dcurve/.style={rose,very thick},
+  hole/.style={only marks,mark=*,mark size=2pt,mark options={fill=white,draw=forest,thick}},
+  dot/.style={only marks,mark=*,mark size=2pt,color=ink}}
+\tikzset{guide/.style={mute,dashed,thin}}
+
+\begin{document}
+
+% ================= SAMPUL =================
+\thispagestyle{empty}
+\AddToShipoutPictureBG*{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{images/Cover.pdf}}}
+\null\newpage
+
+% ================= DAFTAR ISI =================
+\setcounter{page}{1}\thispagestyle{plainnum}
+\AddToShipoutPictureBG*{\AtPageLowerLeft{\color{wash}\rule{\paperwidth}{\paperheight}}}
+\pdfbookmark[0]{Daftar Isi}{bmtoc}
+\vspace*{4mm}
+{\fontsize{64}{66}\selectfont\semib Daftar Isi\par}
+\vspace{10mm}
+\newcommand{\tocdots}{\leaders\hbox{\ \ .\ }\hfill\ }
+\newcommand{\tocbab}[3]{\vspace{11mm}\noindent\hyperlink{#3}{\fontsize{18}{22}\selectfont\semib\makebox[11mm][l]{\color{rose}#1}#2\tocdots\tn\pageref*{#3}}\par}
+\newcommand{\tocx}[2]{\vspace{11mm}\noindent\hyperlink{#2}{\fontsize{18}{22}\selectfont\semib #1\tocdots\tn\pageref*{#2}}\par}
+\newcommand{\tocsek}[3]{\vspace{6.5mm}\noindent\hspace{11mm}\hyperlink{#3}{\fontsize{14}{17}\selectfont\makebox[10mm][l]{\color{rose}\semib #1}#2\tocdots\tn\pageref*{#3}}\par}
+\setlength{\parskip}{0pt}
+\tocbab{I.}{Limit}{ch:limit}
+\tocsek{A.}{Limit Fungsi Aljabar}{sec:limalj}
+\tocsek{B.}{Limit Fungsi Trigonometri}{sec:limtrig}
+\tocbab{II.}{Turunan}{ch:turunan}
+\tocsek{A.}{Definisi Turunan}{sec:defturunan}
+\tocsek{B.}{Turunan Aljabar}{sec:turalj}
+\tocsek{C.}{Turunan Trigonometri}{sec:turtrig}
+\tocx{Soal Latihan}{sec:latihan}
+\tocx{Daftar Pustaka}{sec:pustaka}
+\tocx{Biografi Penulis}{sec:biografi}
+\clearpage
+\setlength{\parskip}{4pt}
+
+% ================= ISI =================
+\renewcommand{\pgfmt}{\ifnum\value{page}<10 0\fi\arabic{page}}
+\setcounter{page}{1}
+
+\input{limit}
+\input{turunan}
+\input{latihan}
+\input{penutup}
+
+\end{document}

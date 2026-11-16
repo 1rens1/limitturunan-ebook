@@ -1,0 +1,185 @@
+\newcommand{\rtab}[1]{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}l@{\hspace{3mm}}>{\color{mute}}c@{\hspace{3mm}}l@{}}#1\end{tabular}}
+
+\babcover{Turunan}{ch:turunan}{%
+  \draw[forest,line width=2.2pt,line cap=round]plot[domain=45:175,samples=60,smooth](\x,{100+0.72*((\x-40)/10)^2});
+  \foreach\xx/\mm in {175/1.4757,150/1.296,132/1.162}{%
+    \draw[mute,dashed,thin]plot[domain=88:\xx+4](\x,{135.28+\mm*(\x-110)});
+    \fill[mute](\xx,{100+0.72*((\xx-40)/10)^2})circle(1.3);}
+  \draw[rose,line width=2.2pt,line cap=round]plot[domain=62:172](\x,{135.28+1.008*(\x-110)});
+  \fill[rose](110,135.28)circle(2.6);
+}{\covreal{images/kereta.jpg}{Kecepatan sesaat kereta cepat}{Speedometer kereta cepat menunjukkan kecepatan pada saat tertentu, bukan kecepatan rata-rata perjalanan. Kecepatan sesaat adalah turunan posisi terhadap waktu, sedangkan percepatan adalah turunan kecepatan. Sistem kontrol kereta memakai kedua nilai ini untuk mengatur akselerasi dan pengereman agar perjalanan tetap halus dan aman.}{Spenser Sembrat, Unsplash}}
+
+% ======================= 2.1 =======================
+\sek{Definisi Turunan}{sec:defturunan}
+
+\sub{Gradien Garis Singgung}
+\begin{minipage}[t]{.5\linewidth}\vspace{0pt}
+Garis sekan melalui $P(a,f(a))$ dan $Q(a+h,f(a+h))$ memiliki gradien
+\[m_{PQ}=\frac{f(a+h)-f(a)}{h}\]
+Saat $h\to0$, titik $Q$ mendekati $P$ dan garis sekan menjadi garis singgung di $P$.
+\end{minipage}\hfill
+\begin{minipage}[t]{.46\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[ebk,width=\linewidth,height=5.6cm,xmin=-0.4,xmax=4.2,ymin=-0.4,ymax=7.4,
+  xtick={1,2.5},xticklabels={$a$,$a{+}h$},ytick={1,6.25},yticklabels={$f(a)$,$f(a{+}h)$}]
+\addplot[fcurve,domain=-0.4:2.65]{x^2};
+\addplot[domain=0.3:2.8,samples=2,mute,dashed,thin]{1+3.5*(x-1)};
+\addplot[domain=0.4:2.2,samples=2,mute,dashed,thin]{1+2.5*(x-1)};
+\addplot[dcurve,domain=0:2.45,samples=2]{2*x-1};
+\addplot[dot] coordinates{(1,1)(2.5,6.25)(1.5,2.25)};
+\draw[guide](axis cs:1,1)--(axis cs:2.5,1)--(axis cs:2.5,6.25);
+\node[font=\small,anchor=south east,inner sep=2pt] at (axis cs:1,1){$P$};
+\node[font=\small,anchor=east,color=mute,inner sep=3pt] at (axis cs:2.5,6.25){$Q$};
+\node[font=\scriptsize,color=mute,anchor=north] at (axis cs:1.75,1){$h$};
+\node[font=\small,color=rose,anchor=west] at (axis cs:2.2,0.55){singgung};
+\node[font=\small,color=mute,anchor=west] at (axis cs:2.85,6.7){sekan};
+\end{axis}
+\end{tikzpicture}
+\fcap{Gradien sekan $3{,}5\to2{,}5\to\cdots\to2$ saat $h\to0$}
+\end{minipage}
+
+\sub{Definisi dan Notasi}
+\begin{tcbraster}[raster columns=2,raster equal height,raster column skip=4mm]
+\begin{rumus}
+$\displaystyle f'(x)=\lmt{h\to0}\frac{f(x+h)-f(x)}{h}$
+\end{rumus}
+\begin{rumus}
+$m=f'(a)$\\[3pt]$y-f(a)=f'(a)(x-a)$
+\end{rumus}
+\end{tcbraster}
+Jika limit ini ada, $f$ terdiferensial di $x$. Notasi lain: $y'$, $\dfrac{\dx y}{\dx x}$, dan $\dfrac{\dx f}{\dx x}$. Jika $s(t)$ adalah posisi, maka $s'(t)$ adalah kecepatan sesaat.\par Langkah menentukan turunan dengan definisi: tentukan $f(x+h)$, hitung $f(x+h)-f(x)$, bagi dengan $h$ lalu sederhanakan, dan hitung limitnya untuk $h\to0$.
+
+\sub{Contoh Soal}
+Tentukan turunan dengan definisi turunan.
+\begin{multicols}{2}\RaggedRight
+\begin{enumerate}[itemsep=6pt]
+\item $f(x)=x^2+3x$
+\item $f(x)=\sqrt x$
+\item $f(x)=\dfrac1x$
+\item Tentukan persamaan garis singgung $f(x)=x^2$ di $x=1$.
+\end{enumerate}
+\end{multicols}
+
+\sub{Pembahasan}
+\begin{multicols}{2}
+\begin{enumerate}[itemsep=9pt]
+\pit{\steps{f'(x)&=\lmt{h\to0}\frac{(x+h)^2+3(x+h)-(x^2+3x)}{h}\\&=\lmt{h\to0}\frac{2xh+h^2+3h}{h}\\&=\lmt{h\to0}(2x+h+3)\\&=2x+3}}
+\pit{\steps{f'(x)&=\lmt{h\to0}\frac{\sqrt{x+h}-\sqrt x}{h}\\&=\lmt{h\to0}\frac{(x+h)-x}{h\big(\sqrt{x+h}+\sqrt x\big)}\\&=\lmt{h\to0}\frac1{\sqrt{x+h}+\sqrt x}\\&=\frac1{2\sqrt x}}}
+\pit{\steps{f'(x)&=\lmt{h\to0}\frac{\frac1{x+h}-\frac1x}{h}\\&=\lmt{h\to0}\frac{x-(x+h)}{h\,x(x+h)}\\&=\lmt{h\to0}\frac{-1}{x(x+h)}\\&=-\frac1{x^2}}}
+\pit{\steps{f'(x)&=2x\\m&=f'(1)=2\\y-1&=2(x-1)\\y&=2x-1}}
+\end{enumerate}
+\end{multicols}
+
+% ======================= 2.2 =======================
+\clearpage
+\sek{Turunan Aljabar}{sec:turalj}
+
+\sub{Sifat dan Aturan Rantai}
+\begin{minipage}[t]{.5\linewidth}\vspace{0pt}
+Misalkan $u$ dan $v$ fungsi dalam $x$, serta $k$ dan $a$ konstanta.\par\vspace{4pt}
+\rtab{$y=k$&$\to$&$y'=0$\\
+$y=x$&$\to$&$y'=1$\\
+$y=ax^n$&$\to$&$y'=n\,a\,x^{n-1}$\\
+$y=k\cdot u$&$\to$&$y'=k\cdot u'$\\
+$y=u\pm v$&$\to$&$y'=u'\pm v'$\\
+$y=uv$&$\to$&$y'=u'v+uv'$\\
+$y=\dfrac uv$&$\to$&$y'=\dfrac{u'v-uv'}{v^2}$}
+\end{minipage}\hfill
+\begin{minipage}[t]{.46\linewidth}\vspace{0pt}
+\begin{rumus}
+Jika $H(x)=[f(x)]^n$ dan $f$ terdiferensial di $x$, maka\\[5pt]$H'(x)=n\cdot[f(x)]^{n-1}\cdot f'(x)$
+\end{rumus}
+\begin{rumus}
+Jika $y=f(u)$ dan $u=g(x)$, maka\\[5pt]$\displaystyle\frac{\dx y}{\dx x}=\frac{\dx y}{\dx u}\cdot\frac{\dx u}{\dx x}$
+\end{rumus}
+\end{minipage}
+
+\sub{Contoh Soal}
+Tentukan $f'(x)$ dari fungsi berikut.
+\begin{multicols}{2}\RaggedRight
+\begin{enumerate}[itemsep=7pt]
+\item $f(x)=4x^3-5x^2+7x-2$
+\item $f(x)=(2x+1)(x^2-3)$
+\item $f(x)=\dfrac{3x+2}{x-1}$
+\item $f(x)=(2x^3-4x^2)^5$
+\item $f(x)=\sqrt{3x^2+1}$
+\item Tentukan persamaan garis singgung \mbox{$f(x)=x^3-3x$} di $x=2$.
+\end{enumerate}
+\end{multicols}
+
+\sub{Pembahasan}
+\begin{multicols}{2}
+\begin{enumerate}[itemsep=9pt]
+\pit{\steps{f'(x)&=4(3x^2)-5(2x)+7\\&=12x^2-10x+7}}
+\pit{\steps{u&=2x+1,\ u'=2\\v&=x^2-3,\ v'=2x\\f'(x)&=u'v+uv'\\&=2(x^2-3)+(2x+1)(2x)\\&=2x^2-6+4x^2+2x\\&=6x^2+2x-6}}
+\pit{\steps{u&=3x+2,\ u'=3\\v&=x-1,\ v'=1\\f'(x)&=\frac{u'v-uv'}{v^2}\\&=\frac{3(x-1)-(3x+2)}{(x-1)^2}\\&=\frac{-5}{(x-1)^2}}}
+\pit{\steps{f'(x)&=5(2x^3-4x^2)^{5-1}\cdot(6x^2-8x)\\&=5(6x^2-8x)(2x^3-4x^2)^4\\&=5\cdot2(3x^2-4x)\cdot2^4(x^3-2x^2)^4\\&=160(3x^2-4x)(x^3-2x^2)^4}}
+\pit{\steps{f(x)&=(3x^2+1)^{1/2}\\f'(x)&=\tfrac12(3x^2+1)^{-1/2}\cdot6x\\&=\frac{3x}{\sqrt{3x^2+1}}}}
+\pit{\steps{f'(x)&=3x^2-3\\m&=f'(2)=9\\f(2)&=2^3-3(2)=2\\y-2&=9(x-2)\\y&=9x-16}}
+\end{enumerate}
+\end{multicols}
+
+% ======================= 2.3 =======================
+\clearpage
+\sek{Turunan Trigonometri}{sec:turtrig}
+
+\sub{Rumus dan Sifat Turunan}
+Misalkan $k$ dan $n$ konstanta, serta $u=u(x)$.\par\vspace{4pt}
+\noindent\begin{minipage}[t]{.46\linewidth}\vspace{0pt}
+\rtab{$f(x)=\sin x$&$\to$&$f'(x)=\cos x$\\
+$f(x)=\cos x$&$\to$&$f'(x)=-\sin x$\\
+$f(x)=\tan x$&$\to$&$f'(x)=\sec^2x$\\
+$f(x)=\cot x$&$\to$&$f'(x)=-\csc^2x$\\
+$f(x)=\sec x$&$\to$&$f'(x)=\sec x\tan x$\\
+$f(x)=\csc x$&$\to$&$f'(x)=-\csc x\cot x$}
+\end{minipage}\hfill
+\begin{minipage}[t]{.5\linewidth}\vspace{0pt}
+\rtab{$f(x)=\sin kx$&$\to$&$f'(x)=k\cos kx$\\
+$f(x)=\cos kx$&$\to$&$f'(x)=-k\sin kx$\\
+$f(x)=\sin^nx$&$\to$&$f'(x)=n\sin^{n-1}x\cos x$\\
+$f(x)=\cos^nx$&$\to$&$f'(x)=-n\cos^{n-1}x\sin x$\\
+$f(x)=\sin u$&$\to$&$f'(x)=u'\cos u$\\
+$f(x)=\cos u$&$\to$&$f'(x)=-u'\sin u$}
+\end{minipage}
+
+\vspace{8pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[ebk,width=.62\linewidth,height=3.8cm,xmin=-0.6,xmax=6.9,ymin=-1.35,ymax=1.45,
+  xtick={1.5708,3.1416,4.7124,6.2832},xticklabels={$\frac\pi2$,$\pi$,$\frac{3\pi}2$,$2\pi$},ytick={-1,1},
+  xticklabel style={fill=white,inner sep=1pt,yshift=-1pt}]
+\addplot[fcurve,domain=-0.5:6.5,samples=100]{sin(deg(x))};
+\addplot[dcurve,domain=-0.5:6.5,samples=100]{cos(deg(x))};
+\addplot[dot] coordinates{(0,0)(1.5708,1)};
+\draw[guide](axis cs:1.5708,0)--(axis cs:1.5708,1);
+\node[font=\small,color=forest,anchor=south west] at (axis cs:2.2,0.95){$f=\sin x$};
+\node[font=\small,color=rose,anchor=north west] at (axis cs:3.6,-0.95){$f'=\cos x$};
+\end{axis}
+\end{tikzpicture}
+\fcap{Gradien $\sin x$ adalah $\cos x$: bernilai $1$ di $x=0$ dan $0$ di $x=\frac\pi2$}
+\end{center}
+
+\sub{Contoh Soal}
+Tentukan $f'(x)$ dari fungsi berikut.
+\begin{multicols}{2}\RaggedRight
+\begin{enumerate}[itemsep=7pt]
+\item $f(x)=3\sin x-2\cos x$
+\item $f(x)=\sin(4x-1)$
+\item $f(x)=x^2\cos x$
+\item $f(x)=\sin^32x$
+\item $f(x)=\dfrac{\sin x}{1+\cos x}$
+\item Tentukan $f'\!\left(\frac\pi6\right)$ jika $f(x)=\sin2x+\cos x$.
+\end{enumerate}
+\end{multicols}
+
+\sub{Pembahasan}
+\begin{multicols}{2}
+\begin{enumerate}[itemsep=9pt]
+\pit{\steps{f'(x)&=3\cos x-2(-\sin x)\\&=3\cos x+2\sin x}}
+\pit{\steps{u&=4x-1,\ u'=4\\f'(x)&=4\cos(4x-1)}}
+\pit{\steps{f'(x)&=2x\cos x+x^2(-\sin x)\\&=2x\cos x-x^2\sin x}}
+\pit{\steps{f'(x)&=3\sin^22x\cdot\cos2x\cdot2\\&=6\sin^22x\cos2x}}
+\pit{\steps{f'(x)&=\frac{\cos x(1+\cos x)-\sin x(-\sin x)}{(1+\cos x)^2}\\&=\frac{\cos x+\cos^2x+\sin^2x}{(1+\cos x)^2}\\&=\frac{\cos x+1}{(1+\cos x)^2}\\&=\frac1{1+\cos x}}}
+\pit{\steps{f'(x)&=2\cos2x-\sin x\\f'\!\left(\tfrac\pi6\right)&=2\cos\tfrac\pi3-\sin\tfrac\pi6\\&=2\cdot\tfrac12-\tfrac12\\&=\tfrac12}}
+\end{enumerate}
+\end{multicols}
