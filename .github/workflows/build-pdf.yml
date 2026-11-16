@@ -1,0 +1,37 @@
+name: Build ebook PDF
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "ebook-limit-turunan.pdf"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Compile with XeLaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          latexmk_use_xelatex: true
+          args: -file-line-error -interaction=nonstopmode -halt-on-error
+
+      - name: Update built PDF
+        run: |
+          cp main.pdf ebook-limit-turunan.pdf
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ebook-limit-turunan.pdf
+          if git diff --cached --quiet; then
+            echo "PDF is already up to date."
+            exit 0
+          fi
+          git commit -m "Build ebook PDF"
+          git push
