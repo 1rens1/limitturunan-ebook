@@ -13,12 +13,54 @@
 \item Utami, W. B., Widodo, S. A., Sulistyowati, F., dkk. (2022). \textit{Matematika tingkat lanjut untuk SMA/MA kelas XII} (Cetakan pertama). Pusat Perbukuan, Badan Standar, Kurikulum, dan Asesmen Pendidikan, Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi.
 \end{list}
 
-\vspace*{\fill}
+% ================= BIOGRAFI PENULIS =================
+% Tambahkan foto ke folder images/ dengan nama berkas berikut:
+% images/foto-petrus.jpg
+% images/foto-rein.jpg
+% images/foto-samantha.jpg
+% images/foto-violaine.jpg
+% Berkas foto dapat berupa JPG, PNG, atau PDF. Jika foto belum tersedia,
+% kotak placeholder akan ditampilkan dan dokumen tetap dapat dikompilasi.
+\clearpage
+\AddToShipoutPictureBG*{\AtPageLowerLeft{\color{wash}\rule{\paperwidth}{\paperheight}}}
+\setlength{\parskip}{4pt}
 \sekx{Biografi Penulis}{sec:biografi}
-\newcommand{\bio}[1]{\begin{minipage}[t]{.225\linewidth}\RaggedRight
-\begin{tikzpicture}\fill[tint](0,0)rectangle(\linewidth,\linewidth*1.15);
-\node[align=center,font=\small,color=mute,text width=.8\linewidth]at(.5\linewidth,.575\linewidth){Foto\\(placeholder)};\end{tikzpicture}\par\vspace{4pt}
-{\semib\fontsize{12}{14}\selectfont #1}\par\vspace{1pt}
-{\small\color{mute}Biografi singkat penulis (placeholder).}
-\end{minipage}}
-\bio{Petrus Aria Prakoso Widarto}\hfill\bio{Rein Satyawarman}\hfill\bio{Samantha Winarno}\hfill\bio{Violaine Sandricka}
+
+\newcommand{\fotobio}[1]{%
+  \IfFileExists{#1}{%
+    \fbox{\includegraphics[width=25mm,height=33mm,keepaspectratio]{#1}}%
+  }{%
+    \fbox{\parbox[c][33mm][c]{24mm}{%
+      \centering\small\color{mute}Foto belum tersedia\\[3pt]
+      \tiny\texttt{#1}}}%
+  }%
+}
+
+% Setiap entri menampilkan foto di kiri dan biografi di kanan.
+\newcommand{\bio}[3]{%
+  \begin{minipage}[t]{.485\linewidth}\vspace{0pt}%
+    \begin{minipage}[t]{27mm}\vspace{0pt}\centering
+      \fotobio{#2}%
+    \end{minipage}\hfill
+    \begin{minipage}[t]{\dimexpr\linewidth-30mm\relax}\vspace{0pt}%
+      {\semib\fontsize{11.5}{13.5}\selectfont #1\par}\vspace{3pt}%
+      {\RaggedRight\fontsize{8.8}{11.2}\selectfont #3\par}%
+    \end{minipage}%
+  \end{minipage}%
+}
+
+\noindent
+\bio{Petrus Aria Prakoso Widarto}{images/foto-petrus.jpg}{%
+  Petrus merupakan pelajar SMA yang memiliki minat pada teknologi, khususnya pemrograman dan ilmu komputer. Ia senang mempelajari hal-hal baru, mengembangkan keterampilan, serta mengeksplorasi berbagai inovasi teknologi. Dengan rasa ingin tahu dan semangat belajar yang tinggi, ia ingin terus berkembang dan berkontribusi di bidang teknologi.%
+}\hfill
+\bio{Rein Satyawarman}{images/foto-rein.jpg}{%
+  Rein memiliki minat besar pada teknologi, ilmu komputer, matematika, dan pengembangan perangkat lunak. Ia senang mengeksplorasi pemrograman, algoritma, kecerdasan buatan, serta pemecahan masalah secara kreatif dan logis. Selain mengembangkan proyek teknologi secara mandiri, ia pernah meraih Juara II dalam kompetisi robotik di Thailand. Ia terus mengembangkan pengetahuan dan keterampilannya di bidang teknologi dan rekayasa perangkat lunak. Informasi lebih lanjut tersedia di \href{https://rens.vercel.app}{rens.vercel.app}.%
+}\par\vspace{9mm}
+
+\noindent
+\bio{Samantha Winarno}{images/foto-samantha.jpg}{%
+  Samantha merupakan siswi SMA Tarakanita Gading Serpong yang gemar mencoba hal-hal baru, terutama dalam bidang sains dan matematika. Pada awal masa remajanya, ia aktif sebagai atlet tenis. Kini, ia bercita-cita melanjutkan pendidikan di jurusan Teknik Nuklir.%
+}\hfill
+\bio{Violaine Sandricka}{images/foto-violaine.jpg}{%
+  Violaine merupakan pelajar SMA Tarakanita Gading Serpong yang memiliki ketertarikan pada dunia otomotif, fotografi otomotif, serta pemrograman tingkat rendah (\textit{low-level programming}). Ia juga aktif bermusik dan telah memiliki pengalaman sebagai tenorist selama satu dekade. Ia tertarik melanjutkan pendidikan di bidang Teknik Komputer.%
+}
