@@ -21,6 +21,7 @@
   UprightFont=*-Regular,ItalicFont=*-Italic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
 \newfontfamily\semib{CrimsonPro}[Path=fonts/,Extension=.ttf,
   UprightFont=*-SemiBold,ItalicFont=*-SemiBoldItalic,BoldFont=*-Bold,BoldItalicFont=*-BoldItalic]
+\newcommand{\sectitlefont}{\semib}
 \setmathfont{latinmodern-math.otf}[Scale=0.97]
 \newcommand{\tn}{\addfontfeature{Numbers=Monospaced}}
 
@@ -58,6 +59,7 @@
 \fancypagestyle{plainnum}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[R]{\color{mute}\small\tn\thepage}}
 \pagestyle{content}
 \urlstyle{same}
+\renewcommand{\UrlFont}{\normalfont}
 
 % ---------- Penomoran ----------
 \newcounter{bab}\newcounter{sek}[bab]\newcounter{sub}[sek]
@@ -81,9 +83,9 @@
 % bagian bernomor (1.1), bagian tanpa nomor, subbagian (1.1.1)
 \newcommand{\sek}[2]{\par\vspace{14pt}\needspace{9\baselineskip}\stepcounter{sek}%
   \markboth{Bab \thebab\ \ \babname}{}%
-  \noindent{\fontsize{27}{30}\selectfont\semib\makebox[13mm][l]{\color{rose}\thesek.}\anchor{#2}#1\par}\pdfbookmark[1]{\thesek.\ #1}{bm#2}\vspace{6pt}}
+  \noindent{\fontsize{27}{30}\selectfont\sectitlefont\makebox[13mm][l]{\color{rose}\thesek.}\anchor{#2}#1\par}\pdfbookmark[1]{\thesek.\ #1}{bm#2}\vspace{6pt}}
 \newcommand{\sekx}[2]{\par\vspace{14pt}\needspace{14\baselineskip}\markboth{}{}%
-  \noindent{\fontsize{27}{30}\selectfont\semib\anchor{#2}#1\par}\pdfbookmark[0]{#1}{bm#2}\vspace{6pt}}
+  \noindent{\fontsize{27}{30}\selectfont\sectitlefont\color{ink}\anchor{#2}#1\par}\pdfbookmark[0]{#1}{bm#2}\vspace{6pt}}
 \newcommand{\sub}[1]{\par\vspace{8pt}\needspace{6\baselineskip}\stepcounter{sub}%
   \noindent{\fontsize{13}{15}\selectfont\semib\color{rose}\tn\thesub.\hspace{8pt}\color{ink}#1\par}\nopagebreak\vspace{3pt}}
 \newcommand{\subx}[2]{\par\vspace{9pt}\needspace{6\baselineskip}%
