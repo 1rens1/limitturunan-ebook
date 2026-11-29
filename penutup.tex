@@ -3,7 +3,7 @@
 \AddToShipoutPictureBG*{\AtPageLowerLeft{\color{wash}\rule{\paperwidth}{\paperheight}}}
 \sekx{Daftar Pustaka}{sec:pustaka}
 \setlength{\parskip}{2pt}
-\begin{list}{}{\setlength{\leftmargin}{2em}\setlength{\itemindent}{-2em}\setlength{\itemsep}{8pt plus 1fill}\setlength{\parsep}{0pt}\setlength{\topsep}{2pt}}\RaggedRight\fontsize{9.5}{11.5}\selectfont
+\begin{list}{}{\setlength{\leftmargin}{2em}\setlength{\itemindent}{-2em}\setlength{\itemsep}{8pt}\setlength{\parsep}{0pt}\setlength{\topsep}{2pt}}\RaggedRight\fontsize{12}{16}\selectfont
 \item Calaway, S., Hoffman, D., \& Lippman, D. (2014). \textit{Applied calculus} (Edition 1). Creative Commons Attribution 3.0 United States License. \url{http://www.opentextbookstore.com/appcalc/}
 \item Dawkins, P. (t.t.). \textit{Calculus cheat sheet}. Paul's Online Notes. \url{https://tutorial.math.lamar.edu/extras/cheatsheets_tables.aspx}
 \item German-skydiver. (2015, 6 November). \textit{Foto terjun payung. Tandem.} [Foto]. iStock. \url{https://www.istockphoto.com/id/foto/foto-terjun-payung-tandem-gm494312098-77376751}
@@ -19,10 +19,10 @@
 
 % ================= BIOGRAFI PENULIS =================
 % Tambahkan foto ke folder images/ dengan nama berkas berikut:
-% images/foto-petrus.jpg
-% images/foto-rein.jpg
-% images/foto-samantha.jpg
-% images/foto-violaine.jpg
+% images/foto-petrus.png
+% images/foto-rein.png
+% images/foto-samantha.png
+% images/foto-violaine.png
 % Berkas foto dapat berupa JPG, PNG, atau PDF. Jika foto belum tersedia,
 % kotak placeholder akan ditampilkan dan dokumen tetap dapat dikompilasi.
 \AddToShipoutPictureBG*{\AtPageLowerLeft{\color{wash}\rule{\paperwidth}{\paperheight}}}
@@ -31,39 +31,40 @@
 
 \newcommand{\fotobio}[1]{%
   \IfFileExists{#1}{%
-    \fbox{\includegraphics[width=25mm,height=33mm,keepaspectratio]{#1}}%
+    \includegraphics[width=25mm,height=33mm,keepaspectratio]{#1}%
   }{%
-    \fbox{\parbox[c][33mm][c]{24mm}{%
+    \parbox[c][33mm][c]{25mm}{%
       \centering\small\color{mute}Foto belum tersedia\\[3pt]
-      \tiny\texttt{#1}}}%
+      \tiny\texttt{#1}}%
   }%
 }
 
-% Setiap entri menampilkan foto di kiri dan biografi di kanan.
+% Foto dan teks ditempatkan berdampingan.
 \newcommand{\bio}[3]{%
   \begin{minipage}[t]{.485\linewidth}\vspace{0pt}%
-    \begin{minipage}[t]{27mm}\vspace{0pt}\centering
+    \begin{minipage}[t]{25mm}\vspace{0pt}%
       \fotobio{#2}%
     \end{minipage}\hfill
-    \begin{minipage}[t]{\dimexpr\linewidth-30mm\relax}\vspace{0pt}%
-      {\RaggedRight\semib\fontsize{11.5}{13.5}\selectfont #1\par}\vspace{3pt}%
+    \begin{minipage}[t]{\dimexpr\linewidth-28mm\relax}\vspace{0pt}%
+      {\RaggedRight\semib\fontsize{19}{21}\selectfont #1\par}\vspace{3pt}%
       {\RaggedRight\fontsize{8.2}{9.8}\selectfont #3\par}%
     \end{minipage}%
   \end{minipage}%
 }
 
 \noindent
-\bio{Petrus Aria Prakoso Widarto}{images/foto-petrus.jpg}{%
+\bio{Petrus Aria Prakoso\\Widarto}{images/foto-petrus-accent.png}{%
   Petrus merupakan pelajar SMA yang memiliki minat pada teknologi, khususnya pemrograman dan ilmu komputer. Ia senang mempelajari hal-hal baru, mengembangkan keterampilan, serta mengeksplorasi berbagai inovasi teknologi. Dengan rasa ingin tahu dan semangat belajar yang tinggi, ia ingin terus berkembang dan berkontribusi di bidang teknologi.%
 }\hfill
-\bio{Rein Satyawarman}{images/foto-rein.jpg}{%
+\bio{Rein Satyawarman}{images/foto-rein-accent.png}{%
   Rein memiliki minat besar pada teknologi, ilmu komputer, matematika, dan pengembangan perangkat lunak. Ia senang mengeksplorasi pemrograman, algoritma, kecerdasan buatan, serta pemecahan masalah secara kreatif dan logis. Selain mengembangkan proyek teknologi secara mandiri, ia pernah meraih Juara II dalam kompetisi robotik di Thailand. Ia terus mengembangkan pengetahuan dan keterampilannya di bidang teknologi dan rekayasa perangkat lunak. Informasi lebih lanjut tersedia di \href{https://rens.vercel.app}{rens.vercel.app}.%
 }\par\vspace{5mm}
 
 \noindent
-\bio{Samantha Winarno}{images/foto-samantha.jpg}{%
+\bio{Samantha Winarno}{images/foto-samantha-accent.png}{%
   Samantha merupakan siswi SMA Tarakanita Gading Serpong yang gemar mencoba hal-hal baru, terutama dalam bidang sains dan matematika. Pada awal masa remajanya, ia aktif sebagai atlet tenis. Kini, ia bercita-cita melanjutkan pendidikan di jurusan Teknik Nuklir.%
 }\hfill
-\bio{Violaine Sandricka}{images/foto-violaine.jpg}{%
+\bio{Violaine Sandricka}{images/foto-violaine-accent.png}{%
   Violaine merupakan pelajar SMA Tarakanita Gading Serpong yang memiliki ketertarikan pada dunia otomotif, fotografi otomotif, serta pemrograman tingkat rendah (\textit{low-level programming}). Ia juga aktif bermusik dan telah memiliki pengalaman sebagai tenorist selama satu dekade. Ia tertarik melanjutkan pendidikan di bidang Teknik Komputer.%
 }
+\clearpage
