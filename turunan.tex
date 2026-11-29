@@ -53,9 +53,9 @@ Jika limit ini ada, $f$ terdiferensial di $x$. Notasi lain: $y'$, $\dfrac{\dx y}
 Tentukan turunan dengan definisi turunan.
 \begin{multicols}{2}\RaggedRight
 \begin{enumerate}[itemsep=6pt]
-\item $f(x)=x^2+3x$
+\item $f(x)=x^2-4x+1$
 \item $f(x)=\sqrt x$
-\item $f(x)=\dfrac1x$
+\item $f(x)=\dfrac{2}{x-1}$
 \item Tentukan persamaan garis singgung $f(x)=x^2$ di $x=1$.
 \end{enumerate}
 \end{multicols}
@@ -63,9 +63,9 @@ Tentukan turunan dengan definisi turunan.
 \sub{Pembahasan}
 \begin{multicols}{2}
 \begin{enumerate}[itemsep=9pt]
-\pit{\steps{f'(x)&=\lmt{h\to0}\frac{(x+h)^2+3(x+h)-(x^2+3x)}{h}\\&=\lmt{h\to0}\frac{2xh+h^2+3h}{h}\\&=\lmt{h\to0}(2x+h+3)\\&=2x+3}}
+\pit{\steps{f'(x)&=\lmt{h\to0}\frac{(x+h)^2-x^2-4h}{h}\\&=\lmt{h\to0}\frac{2xh+h^2-4h}{h}\\&=\lmt{h\to0}(2x+h-4)\\&=2x-4}}
 \pit{\steps{f'(x)&=\lmt{h\to0}\frac{\sqrt{x+h}-\sqrt x}{h}\\&=\lmt{h\to0}\frac{(x+h)-x}{h\big(\sqrt{x+h}+\sqrt x\big)}\\&=\lmt{h\to0}\frac1{\sqrt{x+h}+\sqrt x}\\&=\frac1{2\sqrt x}}}
-\pit{\steps{f'(x)&=\lmt{h\to0}\frac{\frac1{x+h}-\frac1x}{h}\\&=\lmt{h\to0}\frac{x-(x+h)}{h\,x(x+h)}\\&=\lmt{h\to0}\frac{-1}{x(x+h)}\\&=-\frac1{x^2}}}
+\pit{\steps{f'(x)&=\lmt{h\to0}\frac{\frac{2}{x+h-1}-\frac{2}{x-1}}{h}\\&=\lmt{h\to0}\frac{-2h}{h(x+h-1)(x-1)}\\&=-\frac{2}{(x-1)^2}}}
 \pit{\steps{f'(x)&=2x\\m&=f'(1)=2\\y-1&=2(x-1)\\y&=2x-1}}
 \end{enumerate}
 \end{multicols}
@@ -167,7 +167,7 @@ Tentukan $f'(x)$ dari fungsi berikut.
 \item $f(x)=\sin(4x-1)$
 \item $f(x)=x^2\cos x$
 \item $f(x)=\sin^32x$
-\item $f(x)=\dfrac{\sin x}{1+\cos x}$
+\item $f(x)=\dfrac{\sin x}{2+\cos x}$
 \item Tentukan $f'\!\left(\frac\pi6\right)$ jika $f(x)=\sin2x+\cos x$.
 \end{enumerate}
 \end{multicols}
@@ -179,7 +179,7 @@ Tentukan $f'(x)$ dari fungsi berikut.
 \pit{\steps{u&=4x-1,\ u'=4\\f'(x)&=4\cos(4x-1)}}
 \pit{\steps{f'(x)&=2x\cos x+x^2(-\sin x)\\&=2x\cos x-x^2\sin x}}
 \pit{\steps{f'(x)&=3\sin^22x\cdot\cos2x\cdot2\\&=6\sin^22x\cos2x}}
-\pit{\steps{f'(x)&=\frac{\cos x(1+\cos x)-\sin x(-\sin x)}{(1+\cos x)^2}\\&=\frac{\cos x+\cos^2x+\sin^2x}{(1+\cos x)^2}\\&=\frac{\cos x+1}{(1+\cos x)^2}\\&=\frac1{1+\cos x}}}
+\pit{\steps{f'(x)&=\frac{\cos x(2+\cos x)-\sin x(-\sin x)}{(2+\cos x)^2}\\&=\frac{2\cos x+\cos^2x+\sin^2x}{(2+\cos x)^2}\\&=\frac{2\cos x+1}{(2+\cos x)^2}}}
 \pit{\steps{f'(x)&=2\cos2x-\sin x\\f'\!\left(\tfrac\pi6\right)&=2\cos\tfrac\pi3-\sin\tfrac\pi6\\&=2\cdot\tfrac12-\tfrac12\\&=\tfrac12}}
 \end{enumerate}
 \end{multicols}

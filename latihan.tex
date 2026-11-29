@@ -1,30 +1,46 @@
 \clearpage
 \sekx{Soal Latihan}{sec:latihan}
-\setlist[enumerate,1]{itemsep=6pt}
+\newcommand{\hotsbadge}{%
+  \tikz[baseline={([yshift=-0.8pt]label.base)}]{%
+    \node[rounded corners=3pt,left color=rose,right color=rose!55!ink,
+      text=white,inner xsep=3.5pt,inner ysep=2pt,font=\scriptsize\semib]
+      (label) {\hspace{9pt}HOTS};
+    \begin{scope}[shift={(label.west)},x=0.8pt,y=0.8pt]
+      \fill[white,even odd rule]
+        (8,4) .. controls (8,1) and (12,1) .. (12,-1)
+        .. controls (12,-5) and (5,-5) .. (5,-1)
+        .. controls (5,1) and (7,2) .. (8,4) -- cycle
+        (9,0) .. controls (11,-2) and (10,-3) .. (8.5,-3)
+        .. controls (7,-3) and (7,-2) .. (9,0) -- cycle;
+    \end{scope}
+  }%
+}
+\setlist[enumerate,1]{itemsep=2pt,topsep=3pt}
 \renewcommand{\pit}[1]{\item\parbox[t]{\linewidth}{\RaggedRight #1}}
 \setlength{\columnsep}{8mm}\begin{multicols}{2}\RaggedRight
 \subx{A.}{Limit Fungsi Aljabar}
 \begin{enumerate}
 \pit{$\displaystyle\lmt{x\to4}\frac{x^2-16}{x-4}$}
-\pit{$\displaystyle\lmt{x\to-2}\frac{x^2+x-2}{x^2-4}$}
+\pit{Cari $k$ agar $\lmt{x\to-2}\frac{x^2+kx-2}{x^2-4}$ berhingga. Hitung limitnya.}
 \pit{$\displaystyle\lmt{x\to3}\frac{\sqrt{x+6}-3}{x-3}$}
 \pit{$\displaystyle\lmt{x\to0}\frac{x}{\sqrt{x+4}-2}$}
-\pit{$\displaystyle\lmt{x\to\infty}\frac{6x^3-x+2}{2x^3+5x^2}$}
+\pit{Untuk $f(x)=\frac{ax^2+b}{2x^2+x-3}$, cari $a,b$ agar limit di $1$ berhingga dan limit di $\infty$ sama dengan $3$. Hitung limit di $1$.}
 \pit{$\displaystyle\lmt{x\to\infty}\Big(\sqrt{9x^2+6x}-3x\Big)$}
-\pit{Kecepatan penerjun $t$ detik setelah melompat adalah $v(t)=\dfrac{60t}{t+6}$ m/detik. Tentukan kecepatan terminalnya.}
+\pit{Kecepatan penerjun adalah $v(t)=\frac{60t}{t+6}$ m/detik. Kapan kecepatannya mencapai $90\%$ dari kecepatan terminal?}
 \end{enumerate}
 \subx{B.}{Limit Fungsi Trigonometri}
 \begin{enumerate}
 \pit{$\displaystyle\lmt{x\to0}\frac{\tan7x}{2x}$}
 \pit{$\displaystyle\lmt{x\to0}\frac{1-\cos4x}{2x^2}$}
 \pit{$\displaystyle\lmt{x\to0}\frac{x\sin2x}{1-\cos3x}$}
-\pit{$\displaystyle\lmt{x\to1}\frac{\sin(x-1)}{x^2+x-2}$}
+\pit{Jika $f(x)=\frac{\sin(x-1)}{x^2+x-2}$ di sekitar $1$ untuk $x\ne1$, cari $f(1)$ agar $f$ kontinu di $1$.}
+\pit{\hotsbadge\enspace Kota seluas $120$ km$^2$ memiliki model populasi $P(t)=30\,000+t\sin(24\,000/t)$, dengan $t>0$ dalam tahun. Tentukan limit kepadatannya saat $t\to\infty$. Apakah kepadatan jangka panjang memenuhi target paling tinggi $400$ jiwa/km$^2$? Jelaskan.}
 \end{enumerate}
 \subx{C.}{Definisi Turunan}
 \begin{enumerate}
 \pit{Tentukan $f'(x)$ dari $f(x)=3x^2-2x$ dengan definisi turunan.}
-\pit{Tentukan $f'(x)$ dari $f(x)=\dfrac1{x+2}$ dengan definisi turunan.}
-\pit{Tentukan garis singgung \mbox{$f(x)=x^2-4x+3$} di $x=3$.}
+\pit{Gunakan definisi turunan untuk mencari $x>-2$ saat gradien $f(x)=\frac1{x+2}$ sama dengan $-\frac19$.}
+\pit{Tentukan semua absis titik pada $y=x^2-4x+3$ yang garis singgungnya melalui $(0,0)$.}
 \pit{Tinggi bola $t$ detik setelah dilempar adalah $h(t)=20t-5t^2$ meter. Dengan definisi turunan, tentukan kecepatan bola saat $t=1$ detik.}
 \end{enumerate}
 \subx{D.}{Turunan Aljabar}
@@ -36,7 +52,8 @@
 \pit{$f(x)=\sqrt{x^2+4x}$}
 \pit{Posisi benda $s(t)=2t^3-9t^2+12t$ meter. Tentukan kecepatan sesaat saat $t=3$ detik.}
 \pit{Volume balon $V=\frac43\pi r^3$ cm$^3$ dengan jari-jari $r$ cm. Tentukan laju perubahan volume terhadap $r$ saat $r=3$.}
-\pit{Biaya produksi $x$ unit adalah $B(x)=0{,}5x^2+20x+100$ ribu rupiah. Biaya marjinal adalah $B'(x)$. Tentukan biaya marjinal saat $x=40$.}
+\pit{Biaya $x$ unit ialah $B(x)=0{,}5x^2+20x+100$ ribu rupiah. Apakah taksiran $B'(40)$ lebih besar atau lebih kecil daripada biaya tambahan unit ke-41? Berapa selisihnya?}
+\pit{\hotsbadge\enspace Pabrik sepatu memiliki pendapatan $R(q)=30q^2+80q$ dan biaya $C(q)=q^3+272q+100$ dalam juta rupiah. Produksi $q\ge0$ diukur dalam ribuan pasang. Tentukan produksi dan laba maksimum. Bandingkan labanya dengan laba di titik stasioner lain dan saat $q=0$.}
 \end{enumerate}
 \subx{E.}{Turunan Trigonometri}
 \begin{enumerate}
@@ -45,18 +62,18 @@
 \pit{$f(x)=x\sin x$}
 \pit{$f(x)=\cos^22x$}
 \pit{$f(x)=\tan3x$}
-\pit{Posisi ujung pegas $y(t)=5\sin2t$ cm. Tentukan kecepatannya saat $t=0$.}
+\pit{Posisi ujung pegas ialah $y(t)=5\sin2t$ cm untuk $t$ dalam detik. Kapan pertama kali berhenti setelah $t=0$? Apakah arah geraknya berbalik?}
 \end{enumerate}
 \end{multicols}
 
-\vspace{8pt}
+\vspace{6pt}
 \noindent{\fontsize{13}{15}\selectfont\semib Kunci Jawaban\par}\vspace{2pt}
-\newcommand{\kj}[2]{\mbox{\lb{#1.}\,#2}\hspace{7mm}}
+\newcommand{\kj}[2]{\mbox{\lb{#1.}\,#2}\hspace{5mm}}
 \newcommand{\kg}[2]{\par\noindent\hangindent=8mm\hangafter=1\makebox[8mm][l]{\lb{#1.}}#2}
-{\small\linespread{1.55}\selectfont\setlength{\parskip}{3pt}
-\kg{A}{\kj1{$8$}\kj2{$\dfrac34$}\kj3{$\dfrac16$}\kj4{$4$}\kj5{$3$}\kj6{$1$}\kj7{$60$ m/detik}}
-\kg{B}{\kj1{$\dfrac72$}\kj2{$4$}\kj3{$\dfrac49$}\kj4{$\dfrac13$}}
-\kg{C}{\kj1{$6x-2$}\kj2{$-\dfrac1{(x+2)^2}$}\kj3{$y=2x-6$}\kj4{$10$ m/detik}}
-\kg{D}{\kj1{$20x^3-6x+8$}\kj2{$9x^2-4x+3$}\kj3{$\dfrac{11}{(x+4)^2}$}\kj4{$24x(3x^2-5)^3$}\kj5{$\dfrac{x+2}{\sqrt{x^2+4x}}$}\kj6{$12$ m/detik}\kj7{$36\pi$ cm$^3$/cm}\kj8{$60$ ribu rupiah}}
-\kg{E}{\kj1{$4\cos x-3\sin x$}\kj2{$-6x\sin(3x^2)$}\kj3{$\sin x+x\cos x$}\kj4{$-2\sin4x$}\kj5{$3\sec^23x$}\kj6{$10$ cm/detik}}
+{\small\linespread{1.38}\selectfont\setlength{\parskip}{2pt}
+\kg{A}{\kj1{$8$}\kj2{$k=1$, limit $3/4$}\kj3{$\dfrac16$}\kj4{$4$}\kj5{$a=6$, $b=-6$, limit $12/5$}\kj6{$1$}\kj7{$54$ detik}}
+\kg{B}{\kj1{$\dfrac72$}\kj2{$4$}\kj3{$\dfrac49$}\kj4{$\dfrac13$}\kj5{$450$ jiwa/km$^2$, melebihi target}}
+\kg{C}{\kj1{$6x-2$}\kj2{$x=1$}\kj3{$x=\pm\sqrt3$}\kj4{$10$ m/detik}}
+\kg{D}{\kj1{$20x^3-6x+8$}\kj2{$9x^2-4x+3$}\kj3{$\dfrac{11}{(x+4)^2}$}\kj4{$24x(3x^2-5)^3$}\kj5{$\dfrac{x+2}{\sqrt{x^2+4x}}$}\kj6{$12$ m/detik}\kj7{$36\pi$ cm$^3$/cm}\kj8{Lebih kecil Rp$500$}\kj9{$16\,000$ pasang, laba maksimum Rp$412$ juta}}
+\kg{E}{\kj1{$4\cos x-3\sin x$}\kj2{$-6x\sin(3x^2)$}\kj3{$\sin x+x\cos x$}\kj4{$-2\sin4x$}\kj5{$3\sec^23x$}\kj6{$t=\pi/4$ detik, berbalik}}
 }

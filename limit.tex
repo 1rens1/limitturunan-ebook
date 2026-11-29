@@ -22,20 +22,20 @@ $\displaystyle\lmt{x\to a}f(x)=L$
 \end{rumus}
 \small\renewcommand{\arraystretch}{1.3}
 \begin{tabular}{@{}l@{\hspace{3mm}}cccc@{\hspace{2mm}}cccc@{}}
-\color{mute}$x$&1,9&1,99&1,999&$\to2\leftarrow$&2,001&2,01&2,1\\
-\color{mute}$f(x)$&3,9&3,99&3,999&\textbf{4}&4,001&4,01&4,1
+\color{mute}$x$&2,9&2,99&2,999&$\to3\leftarrow$&3,001&3,01&3,1\\
+\color{mute}$f(x)$&6,9&6,99&6,999&\textbf{7}&7,001&7,01&7,1
 \end{tabular}
 \end{minipage}\hfill
 \begin{minipage}[t]{.46\linewidth}\vspace{0pt}\centering
 \begin{tikzpicture}
-\begin{axis}[ebk,width=\linewidth,height=3.6cm,xmin=-1,xmax=4.6,ymin=-0.3,ymax=6.9,xtick={2},ytick={4}]
-\addplot[fcurve,domain=-1:4.6,samples=2]{x+2};
-\addplot[hole] coordinates{(2,4)};
-\draw[guide](axis cs:2,0)--(axis cs:2,4)--(axis cs:0,4);
-\node[font=\small,color=forest,anchor=west] at (axis cs:2.5,2.4){$f(x)=\frac{x^2-4}{x-2}$};
+\begin{axis}[ebk,width=\linewidth,height=3.6cm,xmin=-0.3,xmax=6.2,ymin=-0.3,ymax=9.9,xtick={3},ytick={7}]
+\addplot[fcurve,domain=0:5.6,samples=2]{x+4};
+\addplot[hole] coordinates{(3,7)};
+\draw[guide](axis cs:3,0)--(3,7)--(0,7);
+\node[font=\small,color=forest,anchor=west] at (axis cs:3.1,4.5){$f(x)=\frac{x^2+x-12}{x-3}$};
 \end{axis}
 \end{tikzpicture}
-\fcap{$\lmt{x\to2}f(x)=4$, walau $f(2)$ tidak terdefinisi}
+\fcap{$\lmt{x\to3}f(x)=7$, walau $f(3)$ tidak terdefinisi}
 \end{minipage}
 
 \sub{Limit Kiri dan Limit Kanan}
@@ -88,7 +88,7 @@ Bentuk $\frac\infty\infty$: bagi pembilang dan penyebut dengan variabel berpangk
 Tentukan nilai limit berikut.
 \begin{multicols}{2}\RaggedRight
 \begin{enumerate}[itemsep=7pt]
-\item $\displaystyle\lmt{x\to3}\frac{x^2-9}{x-3}$
+\item $\displaystyle\lmt{x\to2}\frac{x^3-8}{x-2}$
 \item $\displaystyle\lmt{x\to2}\frac{x-2}{\sqrt{x+7}-3}$
 \item $\displaystyle\lmt{x\to\infty}\frac{4x^2-3x+1}{2x^2+5}$
 \item $\displaystyle\lmt{x\to\infty}\Big(\sqrt{x^2+6x}-x\Big)$
@@ -99,7 +99,7 @@ Tentukan nilai limit berikut.
 \sub{Pembahasan}
 \begin{multicols}{2}
 \begin{enumerate}[itemsep=9pt]
-\pit{\steps{&\lmt{x\to3}\frac{x^2-9}{x-3}\\&=\lmt{x\to3}\frac{(x-3)(x+3)}{x-3}\\&=\lmt{x\to3}(x+3)\\&=6}}
+\pit{\steps{&\lmt{x\to2}\frac{x^3-8}{x-2}\\&=\lmt{x\to2}\frac{(x-2)(x^2+2x+4)}{x-2}\\&=\lmt{x\to2}(x^2+2x+4)\\&=12}}
 \pit{\steps{&\lmt{x\to2}\frac{x-2}{\sqrt{x+7}-3}\\&=\lmt{x\to2}\frac{(x-2)(\sqrt{x+7}+3)}{(x+7)-9}\\&=\lmt{x\to2}\big(\sqrt{x+7}+3\big)\\&=3+3=6}}
 \pit{\steps{&\lmt{x\to\infty}\frac{4x^2-3x+1}{2x^2+5}\\&=\lmt{x\to\infty}\frac{4-\frac3x+\frac1{x^2}}{2+\frac5{x^2}}\\&=\frac{4-0+0}{2+0}\\&=2}}
 \pit{\steps{&\lmt{x\to\infty}\Big(\sqrt{x^2+6x}-x\Big)\\&=\lmt{x\to\infty}\frac{(x^2+6x)-x^2}{\sqrt{x^2+6x}+x}\\&=\lmt{x\to\infty}\frac{6}{\sqrt{1+\frac6x}+1}\\&=\frac{6}{1+1}=3}}
